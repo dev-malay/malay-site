@@ -1,3 +1,5 @@
+import { link } from "node:fs";
+
 export const NAVIGATION_LINKS = [
   { label: 'Experiences', href: '/#experience' },
   { label: 'Open Source', href: '/#open-source' },
@@ -6,7 +8,7 @@ export const NAVIGATION_LINKS = [
 ];
 
 export const SOCIAL_LINKS = [
-  { label: 'twitter/x', icon: 'https://img.icons8.com/ios-filled/50/000000/twitterx--v2.png', href: 'https://x.com/maxdev78' },
+  { label: 'twitter/x', icon: 'https://img.icons8.com/ios-filled/50/000000/twitterx--v2.png', href: 'https://x.com/max_codes' },
   { label: 'github', icon: 'https://img.icons8.com/ios-filled/50/000000/github.png', href: 'https://github.com/dev-malay' },
   { label: 'linkedIn', icon: 'https://img.icons8.com/ios-filled/50/000000/linkedin.png', href: '#' },
   { label: 'mail', icon: 'https://img.icons8.com/ios-filled/50/000000/mail.png', href: 'mailto:malayworkz@gmail.com' },
@@ -58,22 +60,23 @@ export const PROJECTS_DATA = [
     tagline: 'distributed agent memory',
     desc: 'Distributed memory and retrieval system for AI agents with short-term plus vector memory, token-budgeted context assembly, knowledge graphs, Raft consensus across three nodes with a persistent log, and an Outcome Verification Layer that reweights memory from real-world results.',
     stack: 'Bun, TypeScript, Turborepo, SQLite, Redis, gRPC, Cosine Vectors',
+    link: 'https://substrate-bay.vercel.app/',
     github: 'https://github.com/dev-malay/substrate',
-    status: 'Building'
+    status: 'Live'
   },
   { 
-    name: 'meridian', 
-    tagline: 'reliable payment processing',
-    desc: 'Payment processing pipeline with a transactional outbox for reliable queueing - BullMQ priority queues, idempotent APIs with retries, a 30s reconciliation job, Prometheus metrics, OpenTelemetry tracing, and a realtime React dashboard.',
-    stack: 'TypeScript, Express, BullMQ, PostgreSQL, Redis, React, Prometheus, OpenTelemetry',
-    link: 'https://meridian-jet-beta.vercel.app/',
-    github: 'https://github.com/dev-malay/meridian',
+    name: 'proclus', 
+    tagline: 'AI powered development environment',
+    desc: 'Built an AI-powered prompt-to-app builder using Bun, TypeScript, and React, featuring agentic workflows, multi-LLM orchestration, automated retries, self-healing TypeScript validation, live previews, and snapshot-based recovery.',
+    stack: 'TypeScript, Express, NeonDB, Redis, React, Drizzle',
+    link: 'https://proclus.onrender.com/',
+    github: 'https://github.com/dev-malay/proclus',
     img: '/postmind.png',
     status: 'Live'
   },
   { 
     name: 'octane', 
-    tagline: 'perpetuals trading terminal',
+    tagline: 'perpetuals futures exchange',
     desc: 'Perpetuals trading platform with an in-memory matching engine - limit/market orders, margin and liquidation engine, Binance-fed index prices over WebSockets, Redis Streams, Postgres persistence, and a realtime Hyperliquid-style trading.',
     stack: 'Bun, TypeScript, Express, Redis Streams, PostgreSQL, Prisma, React, WebSockets, Turborepo',
     link: 'https://octane-frontend-h2vz.vercel.app/',
