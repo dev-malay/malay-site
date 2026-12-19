@@ -1,5 +1,3 @@
-import { link } from "node:fs";
-
 export const NAVIGATION_LINKS = [
   { label: 'Experiences', href: '/#experience' },
   { label: 'Open Source', href: '/#open-source' },
