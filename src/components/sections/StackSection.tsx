@@ -24,21 +24,6 @@ const SKILL_META: Record<string, SkillMeta> = {
     icon: 'python',
     href: 'https://www.python.org',
   },
-  C: {
-    group: 'Language',
-    icon: 'c',
-    href: 'https://en.wikipedia.org/wiki/C_(programming_language)',
-  },
-  Java: {
-    group: 'Language',
-    icon: 'openjdk',
-    href: 'https://www.java.com',
-  },
-  HTML: {
-    group: 'Frontend',
-    icon: 'html5',
-    href: 'https://developer.mozilla.org/en-US/docs/Web/HTML',
-  },
   React: {
     group: 'Frontend',
     icon: 'react',
@@ -54,20 +39,30 @@ const SKILL_META: Record<string, SkillMeta> = {
     icon: 'tailwindcss',
     href: 'https://tailwindcss.com',
   },
-  Figma: {
+  'shadcn/ui': {
     group: 'Frontend',
-    icon: 'figma',
-    href: 'https://www.figma.com',
+    icon: 'shadcnui',
+    href: 'https://ui.shadcn.com',
   },
   Nodejs: {
     group: 'Backend',
     icon: 'nodedotjs',
     href: 'https://nodejs.org',
   },
+  Bun: {
+    group: 'Backend',
+    icon: 'bun',
+    href: 'https://bun.sh',
+  },
   Express: {
     group: 'Backend',
     icon: 'express',
     href: 'https://expressjs.com',
+  },
+  WebSockets: {
+    group: 'Backend',
+    icon: 'websockets',
+    href: 'https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API',
   },
   MongoDB: {
     group: 'Database',
@@ -89,10 +84,20 @@ const SKILL_META: Record<string, SkillMeta> = {
     icon: 'redis',
     href: 'https://redis.io',
   },
+  Prisma: {
+    group: 'Database',
+    icon: 'prisma',
+    href: 'https://www.prisma.io',
+  },
   Git: {
     group: 'Cloud & DevOps',
     icon: 'git',
     href: 'https://git-scm.com',
+  },
+  GitHub: {
+    group: 'Cloud & DevOps',
+    icon: 'github',
+    href: 'https://github.com',
   },
   Docker: {
     group: 'Cloud & DevOps',
@@ -104,10 +109,35 @@ const SKILL_META: Record<string, SkillMeta> = {
     icon: 'amazonaws',
     href: 'https://aws.amazon.com',
   },
+  Vercel: {
+    group: 'Cloud & DevOps',
+    icon: 'vercel',
+    href: 'https://vercel.com',
+  },
+  Render: {
+    group: 'Cloud & DevOps',
+    icon: 'render',
+    href: 'https://render.com',
+  },
   OpenAI: {
     group: 'AI',
     icon: 'openai',
     href: 'https://openai.com',
+  },
+  'Claude Code': {
+    group: 'AI',
+    icon: 'claude',
+    href: 'https://claude.com/product/claude-code',
+  },
+  Cursor: {
+    group: 'AI',
+    icon: 'cursor',
+    href: 'https://cursor.com',
+  },
+  Codex: {
+    group: 'AI',
+    icon: 'openai',
+    href: 'https://openai.com/codex/',
   },
 };
 
