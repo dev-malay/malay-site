@@ -1,3 +1,5 @@
+export const GITHUB_USERNAME = 'dev-malay';
+
 export const NAVIGATION_LINKS = [
   { label: 'Experiences', href: '/#experience' },
   { label: 'Open Source', href: '/#open-source' },
@@ -79,8 +81,18 @@ export const PROJECTS_DATA = [
     stack: 'Bun, TypeScript, Express, Redis Streams, PostgreSQL, Prisma, React, WebSockets, Turborepo',
     link: 'https://octane-frontend-h2vz.vercel.app/',
     github: 'https://github.com/dev-malay/octane',
-    img: '/horizon.png',
+    video: '/projects/exchange-clip.mp4',
+    poster: '/projects/exchange-clip.jpg',
     status: 'Live'
+  },
+  { 
+    name: 'monarch', 
+    tagline: 'the AI engineering field guide',
+    desc: 'Curated AI engineering learning and discovery platform with structured roadmaps, a selective resource library, original field notes and comparisons, GitHub project discovery, videos, a student hub, and accounts for per-roadmap progress, bookmarks, and private collections.',
+    stack: 'Next.js, TypeScript, React, Bun, Tailwind CSS, NeonDB, Drizzle',
+    github: 'https://github.com/dev-malay/monarch',
+    video: '/projects/monarch-clip.mp4',
+    poster: '/projects/monarch-clip.jpg'
   },
 ];
 
