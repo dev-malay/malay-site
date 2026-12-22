@@ -18,11 +18,6 @@ export function SiteHeader() {
       >
         <DitherBackdrop />
       </div>
-      <img
-        src="/max4.jpg"
-        alt="malay"
-        className="size-16 shrink-0 rounded-full border border-line object-cover sm:size-20"
-      />
       <div className="min-w-0">
         <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
           malay
