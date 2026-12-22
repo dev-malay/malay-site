@@ -1,387 +1,277 @@
+@font-face {
+  font-family: Geist;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local(Arial);
+  ascent-override: 95.94%;
+  descent-override: 28.16%;
+  line-gap-override: 0%;
+  size-adjust: 104.76%;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/geist-mono-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Geist Mono Fallback';
+  src: local(Arial);
+  ascent-override: 74.67%;
+  descent-override: 21.92%;
+  line-gap-override: 0%;
+  size-adjust: 134.59%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --bg-color: #000000;
-    --text-color: #ffffff;
-    --link-color: #3b82f6;
-    --secondary-color: #a1a1aa;
-    --border-color: #ffffff;
-    --divider-color: #111111;
-    --font-mono: 'JetBrains Mono', 'Space Mono', 'Courier New', monospace;
-    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-geist: 'Geist', 'Geist Fallback';
+    --font-geist-mono: 'Geist Mono', 'Geist Mono Fallback';
+
+    --background: #fff;
+    --foreground: #09090b;
+    --muted: #61616a;
+    --faint: #85858e;
+    --line: #ececee;
+    --dot-line: #0000004d;
+    --stripe: #0000000e;
+    --surface: #f4f4f5;
+    --chip: #f4f4f5;
+    --card: #fafafa;
+    --btn: #fff;
+    --btn-hover: #f4f4f5;
+    --btn-border: #e4e4e7;
+    --graph-0: #f4f4f5;
+    --graph-1: #d4d4d8;
+    --graph-2: #a1a1aa;
+    --graph-3: #71717a;
+    --graph-4: #3f3f46;
+
+    --dots-x: repeating-linear-gradient(
+      to right,
+      var(--dot-line) 0 1px,
+      transparent 1px 6px
+    );
+    --dots-y: repeating-linear-gradient(
+      to bottom,
+      var(--dot-line) 0 1px,
+      transparent 1px 6px
+    );
+    --stripes: repeating-linear-gradient(
+      315deg,
+      var(--stripe) 0 1px,
+      transparent 1px 7px
+    );
+
+    color-scheme: light;
   }
 
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  .dark {
+    --background: #09090b;
+    --foreground: #fafafa;
+    --muted: #a1a1aa;
+    --faint: #83838c;
+    --line: #27272a;
+    --dot-line: #ffffff26;
+    --stripe: #ffffff0e;
+    --surface: #18181b;
+    --chip: #18181bcc;
+    --card: #18181b66;
+    --btn: #ffffff0b;
+    --btn-hover: #ffffff13;
+    --btn-border: #ffffff26;
+    --graph-0: #18181b;
+    --graph-1: #2f2f33;
+    --graph-2: #4b4b52;
+    --graph-3: #73737b;
+    --graph-4: #a8a8b0;
+
+    color-scheme: dark;
   }
 
   html {
-    height: 100%;
-    scroll-behavior: smooth;
-  }
-
-  /* Custom Scrollbar */
-  ::-webkit-scrollbar {
-    width: 3px;
-  }
-
-  ::-webkit-scrollbar-track {
-    background: #000000;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: #222222;
-    border-radius: 0;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: #333333;
-  }
-
-  /* Firefox */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #222222 #000000;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    line-height: 1.5;
+    font-family: var(--font-geist);
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-mono);
-    line-height: 1.6;
-    font-size: 15px;
-    font-weight: 400;
+    background-color: var(--background);
+    font-family: var(--font-geist);
+    color: var(--muted);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  .text-xs { font-size: 13px !important; }
-  .text-sm { font-size: 15px !important; }
-  .text-base { font-size: 17px !important; }
-  .font-sans { font-family: var(--font-sans) !important; }
-
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: var(--font-sans);
-    font-weight: 400;
-  }
-
-  p,
-  span,
-  div,
-  a,
-  button {
-    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.7;
   }
 
   a {
-    color: var(--link-color);
-    text-decoration: none;
+    color: var(--foreground);
+    text-decoration-line: underline;
+    text-decoration-color: var(--faint);
+    text-underline-offset: 3px;
+    transition-property:
+      color, background-color, border-color, outline-color,
+      text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 0.15s;
   }
 
   a:hover {
-    text-decoration: underline;
+    text-decoration-color: var(--foreground);
   }
 
-  button {
-    font-family: var(--font-mono);
-    font-weight: 400;
-  }
-}
-
-/* Responsive Utilities */
-@media (max-width: 1024px) {
-  .container {
-    max-width: 100%;
-    margin: 0 20px;
-  }
-}
-
-@media (max-width: 768px) {
-  .container {
-    border-left: none;
-    border-right: none;
-    margin: 0;
-    padding: 0 20px;
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
   }
 
-  .diagonal-divider {
-    width: calc(100% + 40px);
-    margin: 20px -20px;
-  }
-
-  .flex-mobile-col {
-    flex-direction: column !important;
-    gap: 30px !important;
-    text-align: center;
-  }
-
-  .underlined-title {
-    margin: 0 auto 25px;
-  }
-
-  .proj-row {
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 5px;
-  }
-
-  .proj-list>div {
-    flex-direction: column;
-    align-items: flex-start !important;
-    gap: 5px;
-  }
-
-  .proj-list>div>a {
-    min-width: unset !important;
-  }
-
-  .blog-item {
-    flex-direction: column;
-    gap: 5px;
+  :focus-visible {
+    border-radius: 0.25rem;
+    outline-style: solid;
+    outline-offset: 2px;
+    outline-width: 1px;
+    outline-color: var(--foreground);
   }
 }
 
-/* Scrollbar Utilities */
-/* Hide scrollbar for the GitHub contribution graph */
-.no-scrollbar .react-activity-calendar__scroll-container,
-.react-activity-calendar__scroll-container {
-  -ms-overflow-style: none;
-  /* IE and Edge */
-  scrollbar-width: none;
-  /* Firefox */
-}
-
-.no-scrollbar .react-activity-calendar__scroll-container::-webkit-scrollbar,
-.react-activity-calendar__scroll-container::-webkit-scrollbar {
-  display: none;
-  /* Chrome, Safari and Opera */
-}
-
-.hero-shine {
+/* Full-height dotted guides along the central column. */
+.column-lines {
   position: relative;
 }
 
-/* Synchronized metallic shimmer.
-   Name + subtitle share identical background-size, position stops and
-   animation, so the highlight band crosses both lines in perfect lockstep. */
-.name-shine,
-.sub-shine {
+@media (min-width: 40rem) {
+  .column-lines {
+    border-inline-style: solid;
+    border-inline-width: 1px;
+    border-color: transparent;
+    background-image: var(--dots-y), var(--dots-y);
+    background-position: 0 0, 100% 0;
+    background-repeat: no-repeat;
+    background-size: 1px 100%;
+    background-origin: border-box;
+  }
+}
+
+/* Full-bleed dotted lines through the top / bottom of a box. */
+.screen-line-top {
   position: relative;
-  display: inline-block;
-  font-family: var(--font-mono);
+}
+
+.screen-line-top::before {
+  content: '';
+  pointer-events: none;
+  background-image: var(--dots-x);
+  width: 200vw;
+  height: 1px;
+  position: absolute;
+  top: 0;
+  left: -100vw;
+}
+
+.screen-line-bottom {
+  position: relative;
+}
+
+.screen-line-bottom::after {
+  content: '';
+  pointer-events: none;
+  background-image: var(--dots-x);
+  width: 200vw;
+  height: 1px;
+  position: absolute;
+  bottom: 0;
+  left: -100vw;
+}
+
+@property --shimmer-angle {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 20deg;
+}
+
+.shimmer {
+  --_spread: var(--shimmer-spread, calc(3ch + 40px));
+  --_base: currentColor;
+  --_highlight: var(
+    --shimmer-color,
+    oklch(from currentColor l c h / calc(alpha * 0.2))
+  );
+  background-image: linear-gradient(
+    calc(90deg + var(--shimmer-angle)),
+    var(--_base) calc(50% - var(--_spread)),
+    var(--_highlight) calc(50% - var(--_spread) * 0.5),
+    var(--_highlight) 50%,
+    var(--_highlight) calc(50% + var(--_spread) * 0.5),
+    var(--_base) calc(50% + var(--_spread))
+  );
+  background-repeat: no-repeat;
+  background-size: calc(200% + var(--_spread) * 2) 100%;
+  -webkit-text-fill-color: transparent;
+  animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;
+  background-position: 0 0;
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-  background-repeat: no-repeat;
-  background-size: 220% 100%, 100% 100%;
-  background-position: 200% center, 0 0;
-  animation: text-shine 3.4s linear infinite;
 }
 
-.name-shine {
-  background-image:
-    linear-gradient(
-      110deg,
-      transparent 46%,
-      rgba(255, 255, 255, 1) 50%,
-      transparent 54%
-    ),
-    linear-gradient(
-      180deg,
-      #ffffff 0%,
-      #ececec 28%,
-      #c9c9c9 45%,
-      #f7f7f7 50%,
-      #c9c9c9 55%,
-      #e6e6e6 78%,
-      #fdfdfd 100%
+@supports (color: color-mix(in lab, red, red)) {
+  .shimmer {
+    background-image: linear-gradient(
+      calc(90deg + var(--shimmer-angle)),
+      var(--_base) calc(50% - var(--_spread)),
+      color-mix(in oklch, var(--_highlight), var(--_base) 50%)
+        calc(50% - var(--_spread) * 0.5),
+      var(--_highlight) 50%,
+      color-mix(in oklch, var(--_highlight), var(--_base) 50%)
+        calc(50% + var(--_spread) * 0.5),
+      var(--_base) calc(50% + var(--_spread))
     );
-}
-
-.sub-shine {
-  background-image:
-    linear-gradient(
-      110deg,
-      transparent 46%,
-      rgba(255, 255, 255, 0.8) 50%,
-      transparent 54%
-    ),
-    linear-gradient(
-      180deg,
-      #a3a3ab 0%,
-      #86868e 50%,
-      #a3a3ab 100%
-    );
-}
-
-html.light .name-shine {
-  background-image:
-    linear-gradient(
-      110deg,
-      transparent 46%,
-      rgba(255, 255, 255, 0.9) 50%,
-      transparent 54%
-    ),
-    linear-gradient(
-      180deg,
-      #555555 0%,
-      #1a1a1a 28%,
-      #6a6a6a 48%,
-      #111111 52%,
-      #3f3f3f 78%,
-      #1a1a1a 100%
-    );
-}
-
-html.light .sub-shine {
-  background-image:
-    linear-gradient(
-      110deg,
-      transparent 46%,
-      rgba(255, 255, 255, 0.85) 50%,
-      transparent 54%
-    ),
-    linear-gradient(
-      180deg,
-      #5c5c5c 0%,
-      #454545 50%,
-      #5c5c5c 100%
-    );
-}
-
-@keyframes text-shine {
-  0% {
-    background-position: 200% center, 0 0;
   }
-  50%,
-  100% {
-    background-position: -200% center, 0 0;
+}
+
+.shimmer:where(.dark, .dark *) {
+  --_highlight: var(
+    --shimmer-color,
+    oklch(from currentColor max(0.8, calc(l + 0.4)) c h / calc(alpha + 0.4))
+  );
+}
+
+.shimmer-duration-1500 {
+  --shimmer-duration: 1.5s;
+}
+
+.shimmer-once {
+  animation-iteration-count: 1;
+}
+
+@keyframes tw-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .name-shine,
-  .sub-shine {
+  .shimmer {
+    -webkit-text-fill-color: currentColor;
+    background-image: none;
     animation: none;
   }
-}
-
-.react-tooltip#github-tooltip {
-  background-color: #09090b !important;
-  border: 1px solid #27272a !important;
-  border-radius: 8px !important;
-  color: #ffffff !important;
-  font-size: 11px !important;
-  padding: 4px 8px !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
-  opacity: 1 !important;
-}
-
-/* ─── LIGHT MODE OVERRIDES ────────────────────────────────────────────────── */
-/* Triggered by adding 'light' class to <html> */
-
-html.light body {
-  background-color: #f9f9f9;
-  color: #111111;
-}
-
-/* Backgrounds */
-html.light .bg-black {
-  background-color: #f9f9f9 !important;
-}
-
-html.light .bg-zinc-950,
-html.light .bg-zinc-950\/20 {
-  background-color: transparent !important;
-}
-
-html.light .bg-zinc-900,
-html.light .bg-zinc-900\/40 {
-  background-color: transparent !important;
-}
-
-html.light .bg-zinc-800 {
-  background-color: #dedede !important;
-}
-
-/* Text */
-html.light .text-white {
-  color: #111111 !important;
-}
-
-html.light .text-zinc-100 {
-  color: #1a1a1a !important;
-}
-
-html.light .text-zinc-200 {
-  color: #2a2a2a !important;
-}
-
-html.light .text-zinc-300 {
-  color: #222222 !important;
-}
-
-html.light .text-zinc-400 {
-  color: #333333 !important;
-}
-
-html.light .text-zinc-500 {
-  color: #4a4a4a !important;
-}
-
-html.light .text-zinc-600 {
-  color: #555555 !important;
-}
-
-html.light .text-zinc-700 {
-  color: #666666 !important;
-}
-
-html.light .text-zinc-800 {
-  color: #777777 !important;
-}
-
-/* Borders */
-html.light .border-zinc-900 {
-  border-color: #e4e4e4 !important;
-}
-
-html.light .border-zinc-800 {
-  border-color: #d8d8d8 !important;
-}
-
-html.light .border-zinc-700 {
-  border-color: #cccccc !important;
-}
-
-html.light .border-zinc-600 {
-  border-color: #bbbbbb !important;
-}
-
-/* Hover text (via group-hover / hover: utilities) */
-html.light .hover\:text-white:hover {
-  color: #000000 !important;
-}
-
-html.light .hover\:border-zinc-600:hover {
-  border-color: #aaaaaa !important;
-}
-
-/* GitHub calendar in light mode */
-html.light .react-tooltip#github-tooltip {
-  background-color: #ffffff !important;
-  border: 1px solid #e0e0e0 !important;
-  color: #111111 !important;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
 }
