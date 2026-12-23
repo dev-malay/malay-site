@@ -2,7 +2,6 @@ import { SOCIAL_LINKS } from '@/constants/data';
 import { BrandIcon } from '@/components/ui/BrandIcon';
 import { ArrowUpRightIcon, MailIcon } from '@/components/ui/Icons';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
 
 function socialHref(label: string, fallback: string) {
@@ -24,12 +23,6 @@ const CONTACT_ITEMS: ContactItem[] = [
     icon: <BrandIcon name="github" className="size-4" />,
   },
   {
-    label: 'Twitter',
-    href: socialHref('twitter/x', 'https://x.com/max_codes'),
-    external: true,
-    icon: <BrandIcon name="x" className="size-4" />,
-  },
-  {
     label: 'LinkedIn',
     href: socialHref('linkedIn', '#'),
     external: false,
@@ -47,7 +40,7 @@ export function ContactSection() {
   return (
     <section id="contact" aria-label="contact">
       <SectionHeading>Contact</SectionHeading>
-      <ul className="-mx-4 grid grid-cols-2 sm:grid-cols-4">
+      <ul className="-mx-4 grid grid-cols-1 sm:grid-cols-3">
         {CONTACT_ITEMS.map((item, index) => {
           const external = item.external || item.href.startsWith('http');
           return (
@@ -65,20 +58,17 @@ export function ContactSection() {
                 {item.label}
                 <ArrowUpRightIcon className="size-3.5 text-faint transition-colors group-hover:text-foreground" />
               </a>
-              {index < 3 && (
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'pointer-events-none absolute inset-y-0 right-0 w-px bg-[image:var(--dots-y)]',
-                    index === 1 && 'max-sm:hidden',
-                  )}
-                />
-              )}
-              {index < 2 && (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[image:var(--dots-x)] sm:hidden"
-                />
+              {index < CONTACT_ITEMS.length - 1 && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 right-0 w-px bg-[image:var(--dots-y)] max-sm:hidden"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-[image:var(--dots-x)] sm:hidden"
+                  />
+                </>
               )}
             </li>
           );
