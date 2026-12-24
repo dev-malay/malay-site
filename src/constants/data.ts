@@ -61,6 +61,8 @@ export const PROJECTS_DATA = [
     stack: 'Bun, TypeScript, Turborepo, SQLite, Redis, gRPC, Cosine Vectors',
     link: 'https://substrate-bay.vercel.app/',
     github: 'https://github.com/dev-malay/substrate',
+    video: '/projects/substrate-clip.mp4',
+    poster: '/projects/substrate-clip.jpg',
     status: 'Live'
   },
   { 
@@ -70,7 +72,8 @@ export const PROJECTS_DATA = [
     stack: 'TypeScript, Express, NeonDB, Redis, React, Drizzle',
     link: 'https://proclus.onrender.com/',
     github: 'https://github.com/dev-malay/proclus',
-    img: '/postmind.png',
+    video: '/projects/proclus-clip.mp4',
+    poster: '/projects/proclus-clip.jpg',
     status: 'Live'
   },
   { 
