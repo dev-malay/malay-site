@@ -117,7 +117,7 @@ function ProjectAction({
 }
 
 export function ProjectCard({ project }: { project: ProjectData }) {
-  const { name, tagline, desc, stack, link, github, img, video, poster, status } =
+  const { name, tagline, desc, stack, link, github, video, poster, status } =
     project;
   const target = link ?? github ?? '#';
   const tech = (stack ?? '')
@@ -143,7 +143,6 @@ export function ProjectCard({ project }: { project: ProjectData }) {
               name={name}
               video={video}
               poster={poster}
-              img={img}
             />
           </div>
         </div>
